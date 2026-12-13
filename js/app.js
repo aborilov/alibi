@@ -1,10 +1,14 @@
 /* Alibi menu app: static, no backend. See ../README.md (hub/README.md).
    Storage: Telegram CloudStorage (Bot API 6.9+), mirrored in localStorage, then memory.
-   Keys: lang, c01_started, c01_finished, c01_ending, c01_endings (comma list of labels). */
+   Keys: lang, c01_started, c01_finished, c01_ending, c01_endings (comma list of labels).
+   "Play again" (c01): a sheet that explains how to clear the chats; then Anna's link with
+   ?start=R_<code> (R = replay; L_<code> is a first start). Nothing deletes messages. */
 (function () {
   "use strict";
 
   var ANNA = "alibi_lowtide_anna_bot";
+  // the people of Low Tide, in the order the player meets them (named only once the case is finished)
+  var CAST = ["alibi_lowtide_anna_bot", "alibi_lowtide_max_bot", "alibi_lowtide_greg_bot"];
   // ending ids that may arrive as start_param, and the neutral label the player sees
   var ENDINGS = { full: "A", half: "B", lost: "C" };
   var ENDING_TOTAL = 3;
@@ -51,6 +55,13 @@
           return out;
         });
       },
+      del: function (k) {
+        delete mem[k];
+        if (ls) { try { ls.removeItem("alibi_" + k); } catch (e) {} }
+        if (cloud) {
+          try { wa.CloudStorage.removeItem(k, function () {}); } catch (e) { cloud = false; }
+        }
+      },
       set: function (k, v) {
         v = String(v);
         mem[k] = v;
@@ -76,10 +87,10 @@
     var base = (code || "").split("-")[0];
     return STR[base] ? base : "en";
   }
-  function startLink(code) {
-    // ?start= allows A-Z a-z 0-9 _ - up to 64 characters
+  function startLink(code, replay) {
+    // ?start= allows A-Z a-z 0-9 _ - up to 64 characters. L_ = first start, R_ = replay.
     var c = normCode(code) || "en";
-    return "https://t.me/" + ANNA + "?start=L_" + c;
+    return "https://t.me/" + ANNA + "?start=" + (replay ? "R_" : "L_") + c;
   }
 
   // ---------------- haptics, toast ----------------
@@ -155,6 +166,60 @@
     });
     document.getElementById("done-badge").hidden = !finished;
     document.getElementById("play-label").textContent = started ? t("continue") : t("play");
+    document.getElementById("replay").hidden = !(started || finished);
+    if (sheetOpen) fillSheet();
+  }
+
+  // ---------------- "Play again" sheet ----------------
+  var sheetOpen = false;
+  function fillSheet() {
+    var finished = !!S.c01_finished;
+    // a player who only started may not have met everyone yet: no names, no links
+    document.getElementById("rp-step1").textContent = finished ? t("rp_step1_done") : t("rp_step1");
+    var box = document.getElementById("rp-chats");
+    box.innerHTML = "";
+    box.hidden = !finished;
+    if (!finished) return;
+    var names = t("rp_names").split(",");
+    CAST.forEach(function (bot, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chat-link";
+      var av = document.createElement("i");
+      var nm = (names[i] || "").trim();
+      av.textContent = nm.charAt(0);
+      var label = document.createElement("bdi");
+      label.textContent = nm;
+      b.appendChild(av);
+      b.appendChild(label);
+      b.addEventListener("click", function () { haptic("light"); openLink("https://t.me/" + bot); });
+      box.appendChild(b);
+    });
+  }
+  function showSheet(open) {
+    sheetOpen = open;
+    var el = document.getElementById("sheet");
+    if (open) fillSheet();
+    el.hidden = !open;
+    el.setAttribute("aria-hidden", open ? "false" : "true");
+    document.documentElement.classList.toggle("sheet-open", open);
+    var nativeBack = wa && wa.BackButton && ver("6.1");
+    if (nativeBack) { try { if (open || screen !== "home") wa.BackButton.show(); else wa.BackButton.hide(); } catch (e) {} }
+    if (open) { var p = el.querySelector(".sheet-panel"); if (p) p.scrollTop = 0; }
+  }
+  function replayGo() {
+    haptic("medium");
+    var url = startLink(lang, true);
+    // a new run: started again; the ending of the last run is cleared, endings found stay
+    S.c01_started = new Date().toISOString();
+    Store.set("c01_started", S.c01_started);
+    S.c01_finished = ""; S.c01_ending = "";
+    Store.del("c01_finished"); Store.del("c01_ending");
+    showSheet(false);
+    renderProgress();
+    window.__alibi.lastLink = url;
+    openLink(url);
+    toast(t("toast_play"));
   }
 
   var CHECK = '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg>';
@@ -208,7 +273,7 @@
 
   // ---------------- navigation ----------------
   var screen = "home";
-  function onBack() { haptic("light"); go("home"); }
+  function onBack() { haptic("light"); if (sheetOpen) showSheet(false); else go("home"); }
   function go(name) {
     screen = name;
     var home = document.getElementById("screen-home"), lng = document.getElementById("screen-lang");
@@ -232,12 +297,15 @@
       renderProgress();
     }
     window.__alibi.lastLink = url;
+    openLink(url);
+    if (first) toast(t("toast_play"));
+  }
+  function openLink(url) {
     if (wa && wa.openTelegramLink) {
       try { wa.openTelegramLink(url); } catch (e) { window.location.href = url; }
     } else {
       window.open(url, "_blank");
     }
-    if (first) toast(t("toast_play"));
   }
 
   // An ending link opens the app with start_param, e.g. c01_full / c01_half / c01_lost
@@ -296,6 +364,11 @@
     document.getElementById("play").addEventListener("click", play);
     document.getElementById("lang-pill").addEventListener("click", function () { haptic("light"); go("lang"); });
     document.getElementById("back-fallback").addEventListener("click", onBack);
+    document.getElementById("replay").addEventListener("click", function () { haptic("light"); showSheet(true); });
+    document.getElementById("rp-go").addEventListener("click", replayGo);
+    document.getElementById("rp-close").addEventListener("click", function () { haptic("light"); showSheet(false); });
+    document.getElementById("sheet-backdrop").addEventListener("click", function () { showSheet(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetOpen) showSheet(false); });
   }
 
   fetch("strings.json", { cache: "no-cache" })

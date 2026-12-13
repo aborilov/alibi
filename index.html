@@ -51,6 +51,10 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></svg>
           <span id="play-label" data-t="play"></span>
         </button>
+        <button id="replay" class="btn-secondary" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+          <span data-t="replay"></span>
+        </button>
       </div>
     </article>
 
@@ -96,6 +100,31 @@
     <p id="lang-unknown" class="lang-unknown" hidden></p>
     <div class="card list" id="lang-list" role="listbox"></div>
   </section>
+
+  <!-- "Play again": how to clear the chats; nothing is deleted by the app or the bots -->
+  <div id="sheet" class="sheet" hidden aria-hidden="true">
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <h2 id="rp-title" class="sheet-title" data-t="rp_title"></h2>
+      <p class="sheet-why" data-t="rp_why"></p>
+      <ol class="steps">
+        <li>
+          <div class="step-main" id="rp-step1"></div>
+          <div class="chat-links" id="rp-chats" hidden></div>
+          <p class="step-how" data-t="rp_how"></p>
+          <p class="step-warn" data-t="rp_block"></p>
+        </li>
+        <li><div class="step-main" data-t="rp_step2"></div></li>
+      </ol>
+      <p class="sheet-keep" data-t="rp_keep"></p>
+      <button id="rp-go" class="btn-primary" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+        <span data-t="rp_go"></span>
+      </button>
+      <button id="rp-close" class="btn-text" type="button" data-t="rp_close"></button>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>

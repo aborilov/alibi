@@ -155,3 +155,47 @@ html[dir="rtl"] .back-fallback svg { transform: scaleX(-1); }
          background: rgba(20,24,30,.92); color: #fff; opacity: 0; pointer-events: none;
          transition: opacity .2s ease, transform .2s ease; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- "Play again" ---------- */
+.btn-secondary {
+  width: 100%; height: 44px; margin-top: 10px; border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; gap: 8px; font-size: 15.5px; font-weight: 650; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent); transition: transform .12s ease;
+}
+.btn-secondary:active, .chat-link:active, .btn-text:active { transform: scale(.98); }
+.btn-text { width: 100%; height: 44px; margin-top: 6px; font-size: 15.5px; font-weight: 600; color: var(--accent); }
+.sheet { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.45); animation: fade .2s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.sheet-panel {
+  position: relative; width: 100%; max-width: 560px; max-height: calc(100% - var(--safe-top) - 24px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  background: var(--card); border-radius: 22px 22px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.25);
+  padding: 8px calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 20px);
+  animation: up .26s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-grab { width: 38px; height: 5px; border-radius: 3px; margin: 2px auto 12px; background: var(--sep); }
+.sheet-title { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.sheet-why { margin: 0 0 14px; font-size: 15px; line-height: 1.45; color: var(--sub); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+.steps li { position: relative; counter-increment: st; padding-inline-start: 38px; margin-bottom: 14px; }
+.steps li::before {
+  content: counter(st); position: absolute; inset-inline-start: 0; top: -1px; width: 26px; height: 26px;
+  border-radius: 13px; display: grid; place-items: center; font-size: 14px; font-weight: 750;
+  color: var(--btn-text); background: var(--btn);
+}
+.step-main { font-size: 16px; font-weight: 650; line-height: 1.35; }
+.step-how { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--sub); }
+.step-warn { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; padding: 8px 10px; border-radius: 10px;
+             background: color-mix(in srgb, var(--gold) 15%, transparent); }
+.chat-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chat-link { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 5px;
+             border-radius: 19px; font-size: 15px; font-weight: 650; color: var(--accent);
+             background: color-mix(in srgb, var(--accent) 11%, transparent); }
+html[dir="rtl"] .chat-link { padding: 0 5px 0 14px; }
+.chat-link i { width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; font-style: normal;
+               font-size: 13px; font-weight: 750; color: #fff; background: var(--accent); }
+.sheet-keep { margin: 2px 0 14px; font-size: 13.5px; color: var(--sub); display: flex; gap: 6px; }
+.sheet-keep::before { content: "✓"; color: var(--ok); font-weight: 800; }
+html.sheet-open, html.sheet-open body { overflow: hidden; }
