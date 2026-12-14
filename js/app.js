@@ -196,6 +196,9 @@
     // the clearer entry once the case is finished; otherwise a quiet one at the bottom
     document.getElementById("tip-done").hidden = !(on && finished);
     document.getElementById("tip-quiet").hidden = !(on && !finished);
+    var top = document.getElementById("tip-top");
+    top.hidden = !on;
+    if (on) top.setAttribute("aria-label", t("tip_entry"));
     if (!on) return;
     var box = document.getElementById("tip-amounts");
     box.innerHTML = "";
@@ -445,6 +448,7 @@
     document.getElementById("rp-close").addEventListener("click", function () { haptic("light"); showSheet(false); });
     document.getElementById("sheet-backdrop").addEventListener("click", function () { showSheet(false); });
     document.getElementById("tip-quiet").addEventListener("click", function () { haptic("light"); showTipSheet(true); });
+    document.getElementById("tip-top").addEventListener("click", function () { haptic("light"); showTipSheet(true); });
     document.getElementById("tip-done-btn").addEventListener("click", function () { haptic("light"); showTipSheet(true); });
     document.getElementById("tip-close").addEventListener("click", function () { haptic("light"); showTipSheet(false); });
     document.getElementById("tip-backdrop").addEventListener("click", function () { showTipSheet(false); });

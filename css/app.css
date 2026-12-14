@@ -213,6 +213,12 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .tip-quiet { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 18px auto 0;
              padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--sub); }
 .tip-quiet svg { color: var(--gold); }
+.tip-top { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 32px;
+           border-radius: 16px; color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, transparent);
+           border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+.tip-top:active { transform: scale(.94); }
+.tip-quiet { color: var(--text); background: color-mix(in srgb, var(--gold) 13%, transparent);
+             border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
 .tip-quiet:active { transform: scale(.98); }
 .tip-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 14px; }
 .tip-amount { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
