@@ -2,7 +2,9 @@
    Storage: Telegram CloudStorage (Bot API 6.9+), mirrored in localStorage, then memory.
    Keys: lang, c01_started, c01_finished, c01_ending, c01_endings (comma list of labels).
    "Play again" (c01): a sheet that explains how to clear the chats; then Anna's link with
-   ?start=R_<code> (R = replay; L_<code> is a first start). Nothing deletes messages. */
+   ?start=R_<code> (R = replay; L_<code> is a first start). Nothing deletes messages.
+   Tips in Telegram Stars: tips.json (made by hub_bot.py --make-tip-links) holds one invoice link per
+   language and amount. No file, a bad file, tips off, or no WebApp.openInvoice: no tip button anywhere. */
 (function () {
   "use strict";
 
@@ -168,6 +170,74 @@
     document.getElementById("play-label").textContent = started ? t("continue") : t("play");
     document.getElementById("replay").hidden = !(started || finished);
     if (sheetOpen) fillSheet();
+    renderTips();
+  }
+
+  // ---------------- tips in Telegram Stars ----------------
+  var TIPS = null;     // {amounts: [..], links: {lang: {amount: url}}} when tips are on
+  var tipOpen = false, tipBusy = false;
+  function canPay() { return !!(wa && typeof wa.openInvoice === "function" && ver("6.1")); }
+  function readTips(j) {
+    if (!j || j.enabled !== true || !Array.isArray(j.amounts) || !j.links || typeof j.links !== "object") return null;
+    var amounts = j.amounts.filter(function (n) { return typeof n === "number" && n > 0 && n === Math.floor(n); });
+    var ok = amounts.length && Object.keys(j.links).some(function (l) {
+      return amounts.every(function (n) { return typeof (j.links[l] || {})[String(n)] === "string"; });
+    });
+    return ok ? { amounts: amounts, links: j.links } : null;
+  }
+  function tipLink(n) {
+    var l = TIPS.links[uiLang(lang)] || {}, en = TIPS.links.en || {};
+    var u = l[String(n)] || en[String(n)];
+    if (!u) { for (var k in TIPS.links) { if (TIPS.links[k][String(n)]) { u = TIPS.links[k][String(n)]; break; } } }
+    return u || "";
+  }
+  function renderTips() {
+    var on = !!TIPS && canPay(), finished = !!S.c01_finished;
+    // the clearer entry once the case is finished; otherwise a quiet one at the bottom
+    document.getElementById("tip-done").hidden = !(on && finished);
+    document.getElementById("tip-quiet").hidden = !(on && !finished);
+    if (!on) return;
+    var box = document.getElementById("tip-amounts");
+    box.innerHTML = "";
+    TIPS.amounts.forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tip-amount";
+      b.setAttribute("aria-label", t("tip_amount", { n: n }));
+      b.insertAdjacentHTML("beforeend", STAR);
+      var num = document.createElement("span");
+      num.textContent = String(n);
+      b.appendChild(num);
+      b.addEventListener("click", function () { payTip(n, b); });
+      box.appendChild(b);
+    });
+  }
+  var STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8L12 2.6Z"/></svg>';
+  function showTipSheet(open) {
+    tipOpen = open;
+    var el = document.getElementById("tip-sheet");
+    el.hidden = !open;
+    el.setAttribute("aria-hidden", open ? "false" : "true");
+    document.documentElement.classList.toggle("sheet-open", open || sheetOpen);
+    syncBack();
+  }
+  function payTip(n, btn) {
+    var url = tipLink(n);
+    if (!url || tipBusy) return;
+    haptic("medium");
+    tipBusy = true;
+    btn.setAttribute("aria-busy", "true");
+    window.__alibi.lastInvoice = url;
+    var done = function (status) {
+      tipBusy = false;
+      btn.removeAttribute("aria-busy");
+      window.__alibi.lastInvoiceStatus = status;
+      if (status === "paid") { showTipSheet(false); haptic("success"); toast(t("tip_thanks")); }
+      else if (status === "failed") toast(t("tip_failed"));
+      else if (status === "pending") { showTipSheet(false); toast(t("tip_pending")); }
+      // "cancelled": the player closed Telegram's sheet; ours stays open, nothing to say
+    };
+    try { wa.openInvoice(url, done); } catch (e) { done("failed"); }
   }
 
   // ---------------- "Play again" sheet ----------------
@@ -202,9 +272,8 @@
     if (open) fillSheet();
     el.hidden = !open;
     el.setAttribute("aria-hidden", open ? "false" : "true");
-    document.documentElement.classList.toggle("sheet-open", open);
-    var nativeBack = wa && wa.BackButton && ver("6.1");
-    if (nativeBack) { try { if (open || screen !== "home") wa.BackButton.show(); else wa.BackButton.hide(); } catch (e) {} }
+    document.documentElement.classList.toggle("sheet-open", open || tipOpen);
+    syncBack();
     if (open) { var p = el.querySelector(".sheet-panel"); if (p) p.scrollTop = 0; }
   }
   function replayGo() {
@@ -273,7 +342,11 @@
 
   // ---------------- navigation ----------------
   var screen = "home";
-  function onBack() { haptic("light"); if (sheetOpen) showSheet(false); else go("home"); }
+  function onBack() { haptic("light"); if (tipOpen) showTipSheet(false); else if (sheetOpen) showSheet(false); else go("home"); }
+  function syncBack() {
+    var nativeBack = wa && wa.BackButton && ver("6.1");
+    if (nativeBack) { try { if (sheetOpen || tipOpen || screen !== "home") wa.BackButton.show(); else wa.BackButton.hide(); } catch (e) {} }
+  }
   function go(name) {
     screen = name;
     var home = document.getElementById("screen-home"), lng = document.getElementById("screen-lang");
@@ -348,7 +421,9 @@
       if (wa.BackButton && ver("6.1")) { try { wa.BackButton.onClick(onBack); } catch (e) {} }
       if (ver("7.7")) { try { wa.disableVerticalSwipes(); } catch (e) {} }
     }
-    Store.load(KEYS).then(function (v) {
+    Promise.all([Store.load(KEYS), tipsP]).then(function (both) {
+      var v = both[0];
+      TIPS = both[1];
       S = v;
       var stored = normCode(S.lang);
       if (stored) lang = stored;
@@ -359,6 +434,7 @@
       window.__alibi.lang = lang;
       window.__alibi.link = function () { return startLink(lang); };
       document.getElementById("app").classList.remove("loading");
+      window.__alibi.tips = !!TIPS && canPay();
       window.__alibi.ready = true;
     });
     document.getElementById("play").addEventListener("click", play);
@@ -368,9 +444,24 @@
     document.getElementById("rp-go").addEventListener("click", replayGo);
     document.getElementById("rp-close").addEventListener("click", function () { haptic("light"); showSheet(false); });
     document.getElementById("sheet-backdrop").addEventListener("click", function () { showSheet(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetOpen) showSheet(false); });
+    document.getElementById("tip-quiet").addEventListener("click", function () { haptic("light"); showTipSheet(true); });
+    document.getElementById("tip-done-btn").addEventListener("click", function () { haptic("light"); showTipSheet(true); });
+    document.getElementById("tip-close").addEventListener("click", function () { haptic("light"); showTipSheet(false); });
+    document.getElementById("tip-backdrop").addEventListener("click", function () { showTipSheet(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (tipOpen) showTipSheet(false); else if (sheetOpen) showSheet(false);
+    });
   }
 
+  // tips.json is optional: any failure (404, empty, bad JSON, slow) means no tips, never a broken app
+  var tipsP = new Promise(function (resolve) {
+    var t0 = setTimeout(function () { resolve(null); }, 3000);
+    fetch("tips.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (txt) { var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {} clearTimeout(t0); resolve(readTips(j)); })
+      .catch(function () { clearTimeout(t0); resolve(null); });
+  });
   fetch("strings.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(boot)

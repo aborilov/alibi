@@ -57,7 +57,17 @@
   "rp_keep",
   "rp_go",
   "rp_close",
-  "rp_names"
+  "rp_names",
+  "tip_entry",
+  "tip_done_title",
+  "tip_done_text",
+  "tip_title",
+  "tip_text",
+  "tip_note",
+  "tip_amount",
+  "tip_thanks",
+  "tip_failed",
+  "tip_pending"
  ],
  "en": {
   "name": "English",
@@ -98,7 +108,17 @@
   "rp_keep": "Your progress here stays: the endings you found are kept.",
   "rp_go": "Play from the start",
   "rp_close": "Close",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Leave a tip",
+  "tip_done_title": "Enjoyed the case?",
+  "tip_done_text": "A tip in Telegram Stars helps us write the next one.",
+  "tip_title": "Leave a tip",
+  "tip_text": "Choose how many Stars. Telegram's own payment window opens next.",
+  "tip_note": "A tip is a gift: it unlocks nothing and changes nothing in the game. A problem with a payment? Send /paysupport in the Alibi chat.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Thank you! Your tip has arrived.",
+  "tip_failed": "The payment did not go through.",
+  "tip_pending": "The payment is being processed."
  },
  "ru": {
   "name": "Русский",
@@ -139,7 +159,17 @@
   "rp_keep": "Ваш прогресс здесь остаётся: найденные финалы сохранятся.",
   "rp_go": "Играть с начала",
   "rp_close": "Закрыть",
-  "rp_names": "Анна,Макс,Грег"
+  "rp_names": "Анна,Макс,Грег",
+  "tip_entry": "Оставить чаевые",
+  "tip_done_title": "Понравилось дело?",
+  "tip_done_text": "Чаевые в Telegram Stars помогут нам написать следующее.",
+  "tip_title": "Оставить чаевые",
+  "tip_text": "Выберите, сколько звёзд. Дальше откроется окно оплаты Telegram.",
+  "tip_note": "Чаевые — это подарок: они ничего не открывают и ничего не меняют в игре. Проблема с оплатой? Отправьте /paysupport в чат Алиби.",
+  "tip_amount": "{n} звёзд",
+  "tip_thanks": "Спасибо! Ваши чаевые дошли.",
+  "tip_failed": "Оплата не прошла.",
+  "tip_pending": "Оплата обрабатывается."
  },
  "uk": {
   "name": "Українська",
@@ -180,7 +210,17 @@
   "rp_keep": "Ваш прогрес тут залишається: знайдені фінали збережуться.",
   "rp_go": "Грати з початку",
   "rp_close": "Закрити",
-  "rp_names": "Анна,Макс,Грег"
+  "rp_names": "Анна,Макс,Грег",
+  "tip_entry": "Залишити чайові",
+  "tip_done_title": "Сподобалася справа?",
+  "tip_done_text": "Чайові в Telegram Stars допоможуть нам написати наступну.",
+  "tip_title": "Залишити чайові",
+  "tip_text": "Виберіть, скільки зірок. Далі відкриється вікно оплати Telegram.",
+  "tip_note": "Чайові — це подарунок: вони нічого не відкривають і нічого не змінюють у грі. Проблема з оплатою? Надішліть /paysupport у чат Алібі.",
+  "tip_amount": "{n} зірок",
+  "tip_thanks": "Дякуємо! Ваші чайові дійшли.",
+  "tip_failed": "Оплата не пройшла.",
+  "tip_pending": "Оплата обробляється."
  },
  "id": {
   "name": "Bahasa Indonesia",
@@ -221,7 +261,17 @@
   "rp_keep": "Progresmu di sini tetap: akhir cerita yang sudah kamu temukan tetap tersimpan.",
   "rp_go": "Main dari awal",
   "rp_close": "Tutup",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Beri tip",
+  "tip_done_title": "Suka kasusnya?",
+  "tip_done_text": "Tip dalam Telegram Stars membantu kami menulis kasus berikutnya.",
+  "tip_title": "Beri tip",
+  "tip_text": "Pilih berapa Stars. Jendela pembayaran Telegram akan terbuka.",
+  "tip_note": "Tip adalah hadiah: tidak membuka dan tidak mengubah apa pun dalam permainan. Ada masalah pembayaran? Kirim /paysupport di chat Alibi.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Terima kasih! Tip Anda sudah sampai.",
+  "tip_failed": "Pembayaran tidak berhasil.",
+  "tip_pending": "Pembayaran sedang diproses."
  },
  "es": {
   "name": "Español",
@@ -262,7 +312,17 @@
   "rp_keep": "Tu progreso aquí se mantiene: los finales que encontraste quedan guardados.",
   "rp_go": "Jugar desde el principio",
   "rp_close": "Cerrar",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Dejar una propina",
+  "tip_done_title": "¿Te ha gustado el caso?",
+  "tip_done_text": "Una propina en Telegram Stars nos ayuda a escribir el próximo.",
+  "tip_title": "Dejar una propina",
+  "tip_text": "Elige cuántas Stars. Después se abrirá la ventana de pago de Telegram.",
+  "tip_note": "Una propina es un regalo: no desbloquea ni cambia nada en el juego. ¿Problemas con un pago? Envía /paysupport en el chat de Alibi.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "¡Gracias! Tu propina ha llegado.",
+  "tip_failed": "El pago no se completó.",
+  "tip_pending": "El pago se está procesando."
  },
  "pt": {
   "name": "Português",
@@ -303,7 +363,17 @@
   "rp_keep": "Seu progresso aqui continua: os finais que você encontrou ficam salvos.",
   "rp_go": "Jogar do começo",
   "rp_close": "Fechar",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Deixar uma gorjeta",
+  "tip_done_title": "Gostou do caso?",
+  "tip_done_text": "Uma gorjeta em Telegram Stars nos ajuda a escrever o próximo.",
+  "tip_title": "Deixar uma gorjeta",
+  "tip_text": "Escolha quantas Stars. Em seguida abre a janela de pagamento do Telegram.",
+  "tip_note": "A gorjeta é um presente: não desbloqueia nem muda nada no jogo. Problema com um pagamento? Envie /paysupport no chat do Alibi.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Obrigado! Sua gorjeta chegou.",
+  "tip_failed": "O pagamento não foi concluído.",
+  "tip_pending": "O pagamento está sendo processado."
  },
  "de": {
   "name": "Deutsch",
@@ -344,7 +414,17 @@
   "rp_keep": "Dein Fortschritt hier bleibt: Gefundene Enden bleiben gespeichert.",
   "rp_go": "Von vorn spielen",
   "rp_close": "Schließen",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Trinkgeld geben",
+  "tip_done_title": "Hat dir der Fall gefallen?",
+  "tip_done_text": "Ein Trinkgeld in Telegram Stars hilft uns, den nächsten zu schreiben.",
+  "tip_title": "Trinkgeld geben",
+  "tip_text": "Wähle, wie viele Stars. Danach öffnet sich Telegrams Zahlungsfenster.",
+  "tip_note": "Ein Trinkgeld ist ein Geschenk: Es schaltet nichts frei und ändert nichts im Spiel. Probleme mit einer Zahlung? Sende /paysupport im Alibi-Chat.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Danke! Dein Trinkgeld ist angekommen.",
+  "tip_failed": "Die Zahlung hat nicht geklappt.",
+  "tip_pending": "Die Zahlung wird bearbeitet."
  },
  "fr": {
   "name": "Français",
@@ -385,7 +465,17 @@
   "rp_keep": "Votre progression ici reste : les fins trouvées sont conservées.",
   "rp_go": "Rejouer depuis le début",
   "rp_close": "Fermer",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Laisser un pourboire",
+  "tip_done_title": "L'affaire vous a plu ?",
+  "tip_done_text": "Un pourboire en Telegram Stars nous aide à écrire la suivante.",
+  "tip_title": "Laisser un pourboire",
+  "tip_text": "Choisissez combien de Stars. La fenêtre de paiement de Telegram s'ouvre ensuite.",
+  "tip_note": "Un pourboire est un cadeau : il ne débloque et ne change rien dans le jeu. Un souci de paiement ? Envoyez /paysupport dans le chat Alibi.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Merci ! Votre pourboire est bien arrivé.",
+  "tip_failed": "Le paiement n'a pas abouti.",
+  "tip_pending": "Le paiement est en cours."
  },
  "it": {
   "name": "Italiano",
@@ -426,7 +516,17 @@
   "rp_keep": "I tuoi progressi qui restano: i finali trovati sono salvati.",
   "rp_go": "Gioca dall'inizio",
   "rp_close": "Chiudi",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Lascia una mancia",
+  "tip_done_title": "Ti è piaciuto il caso?",
+  "tip_done_text": "Una mancia in Telegram Stars ci aiuta a scrivere il prossimo.",
+  "tip_title": "Lascia una mancia",
+  "tip_text": "Scegli quante Stars. Poi si apre la finestra di pagamento di Telegram.",
+  "tip_note": "La mancia è un regalo: non sblocca e non cambia nulla nel gioco. Problemi con un pagamento? Invia /paysupport nella chat di Alibi.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Grazie! La tua mancia è arrivata.",
+  "tip_failed": "Il pagamento non è andato a buon fine.",
+  "tip_pending": "Il pagamento è in elaborazione."
  },
  "tr": {
   "name": "Türkçe",
@@ -467,7 +567,17 @@
   "rp_keep": "Buradaki ilerlemen kalır: bulduğun sonlar saklanır.",
   "rp_go": "Baştan oyna",
   "rp_close": "Kapat",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Bahşiş bırak",
+  "tip_done_title": "Vakayı beğendiniz mi?",
+  "tip_done_text": "Telegram Stars ile bahşiş, bir sonrakini yazmamıza yardım eder.",
+  "tip_title": "Bahşiş bırak",
+  "tip_text": "Kaç Stars olacağını seçin. Ardından Telegram'ın ödeme penceresi açılır.",
+  "tip_note": "Bahşiş bir hediyedir: oyunda hiçbir şeyin kilidini açmaz, hiçbir şeyi değiştirmez. Ödemede sorun mu var? Alibi sohbetine /paysupport gönderin.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Teşekkürler! Bahşişiniz ulaştı.",
+  "tip_failed": "Ödeme gerçekleşmedi.",
+  "tip_pending": "Ödeme işleniyor."
  },
  "pl": {
   "name": "Polski",
@@ -508,7 +618,17 @@
   "rp_keep": "Twoje postępy tutaj zostają: znalezione zakończenia są zapisane.",
   "rp_go": "Graj od początku",
   "rp_close": "Zamknij",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Zostaw napiwek",
+  "tip_done_title": "Podobała ci się sprawa?",
+  "tip_done_text": "Napiwek w Telegram Stars pomaga nam napisać kolejną.",
+  "tip_title": "Zostaw napiwek",
+  "tip_text": "Wybierz, ile Stars. Potem otworzy się okno płatności Telegrama.",
+  "tip_note": "Napiwek to prezent: niczego nie odblokowuje i niczego nie zmienia w grze. Problem z płatnością? Wyślij /paysupport na czacie Alibi.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Dziękujemy! Twój napiwek dotarł.",
+  "tip_failed": "Płatność się nie powiodła.",
+  "tip_pending": "Płatność jest przetwarzana."
  },
  "nl": {
   "name": "Nederlands",
@@ -549,7 +669,17 @@
   "rp_keep": "Je voortgang hier blijft: gevonden eindes blijven bewaard.",
   "rp_go": "Speel vanaf het begin",
   "rp_close": "Sluiten",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "Geef een fooi",
+  "tip_done_title": "Vond je de zaak leuk?",
+  "tip_done_text": "Een fooi in Telegram Stars helpt ons de volgende te schrijven.",
+  "tip_title": "Geef een fooi",
+  "tip_text": "Kies hoeveel Stars. Daarna opent het betaalvenster van Telegram.",
+  "tip_note": "Een fooi is een cadeau: het ontgrendelt en verandert niets in het spel. Probleem met een betaling? Stuur /paysupport in de Alibi-chat.",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "Bedankt! Je fooi is aangekomen.",
+  "tip_failed": "De betaling is niet gelukt.",
+  "tip_pending": "De betaling wordt verwerkt."
  },
  "ar": {
   "name": "العربية",
@@ -590,7 +720,17 @@
   "rp_keep": "تقدّمك هنا باقٍ: النهايات التي وجدتها محفوظة.",
   "rp_go": "العب من البداية",
   "rp_close": "إغلاق",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "اترك إكرامية",
+  "tip_done_title": "هل أعجبتك القضية؟",
+  "tip_done_text": "إكرامية بنجوم Telegram تساعدنا على كتابة القضية التالية.",
+  "tip_title": "اترك إكرامية",
+  "tip_text": "اختر عدد النجوم. بعدها تُفتح نافذة الدفع الخاصة بـ Telegram.",
+  "tip_note": "الإكرامية هدية: لا تفتح شيئًا ولا تغيّر شيئًا في اللعبة. مشكلة في الدفع؟ أرسل ⁦/paysupport⁩ في محادثة Alibi.",
+  "tip_amount": "{n} نجمة",
+  "tip_thanks": "شكرًا لك! وصلت إكراميتك.",
+  "tip_failed": "لم تتم عملية الدفع.",
+  "tip_pending": "جارٍ معالجة الدفع."
  },
  "hi": {
   "name": "हिन्दी",
@@ -631,7 +771,17 @@
   "rp_keep": "यहाँ आपकी प्रगति बनी रहती है: मिले हुए अंत सहेजे रहते हैं।",
   "rp_go": "शुरू से खेलें",
   "rp_close": "बंद करें",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "टिप दें",
+  "tip_done_title": "केस पसंद आया?",
+  "tip_done_text": "Telegram Stars में एक टिप हमें अगला केस लिखने में मदद करती है।",
+  "tip_title": "टिप दें",
+  "tip_text": "चुनें कि कितने Stars। इसके बाद Telegram की अपनी भुगतान विंडो खुलेगी।",
+  "tip_note": "टिप एक उपहार है: इससे गेम में कुछ भी अनलॉक या बदलता नहीं है। भुगतान में समस्या? Alibi चैट में /paysupport भेजें।",
+  "tip_amount": "{n} Stars",
+  "tip_thanks": "धन्यवाद! आपकी टिप पहुँच गई।",
+  "tip_failed": "भुगतान पूरा नहीं हुआ।",
+  "tip_pending": "भुगतान प्रोसेस हो रहा है।"
  },
  "zh": {
   "name": "中文",
@@ -672,7 +822,17 @@
   "rp_keep": "这里的进度会保留：已找到的结局不会丢失。",
   "rp_go": "从头开始",
   "rp_close": "关闭",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "打赏",
+  "tip_done_title": "喜欢这个案件吗？",
+  "tip_done_text": "用 Telegram Stars 打赏，帮助我们写出下一个案件。",
+  "tip_title": "打赏",
+  "tip_text": "选择星星数量。接着会打开 Telegram 自带的付款窗口。",
+  "tip_note": "打赏是一份礼物：不会解锁或改变游戏中的任何内容。付款有问题？请在 Alibi 聊天中发送 /paysupport。",
+  "tip_amount": "{n} 颗星",
+  "tip_thanks": "谢谢！你的打赏已收到。",
+  "tip_failed": "付款未成功。",
+  "tip_pending": "付款正在处理中。"
  },
  "ja": {
   "name": "日本語",
@@ -713,7 +873,17 @@
   "rp_keep": "ここでの進行状況は残ります。見つけたエンディングは保存されたままです。",
   "rp_go": "最初からプレイ",
   "rp_close": "閉じる",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "チップを贈る",
+  "tip_done_title": "事件は楽しめましたか？",
+  "tip_done_text": "Telegram Stars でのチップは、次の事件を書く支えになります。",
+  "tip_title": "チップを贈る",
+  "tip_text": "スターの数を選んでください。続いて Telegram の支払い画面が開きます。",
+  "tip_note": "チップは贈り物です。ゲーム内の何かを解放したり変えたりすることはありません。支払いに問題があれば、Alibi のチャットで /paysupport を送ってください。",
+  "tip_amount": "{n} スター",
+  "tip_thanks": "ありがとうございます！チップが届きました。",
+  "tip_failed": "支払いが完了しませんでした。",
+  "tip_pending": "支払いを処理しています。"
  },
  "ko": {
   "name": "한국어",
@@ -754,6 +924,16 @@
   "rp_keep": "여기서의 진행 상황은 그대로입니다. 찾은 엔딩은 저장됩니다.",
   "rp_go": "처음부터 플레이",
   "rp_close": "닫기",
-  "rp_names": "Anna,Max,Greg"
+  "rp_names": "Anna,Max,Greg",
+  "tip_entry": "팁 보내기",
+  "tip_done_title": "사건이 마음에 드셨나요?",
+  "tip_done_text": "Telegram Stars로 보내는 팁은 다음 사건을 쓰는 데 도움이 됩니다.",
+  "tip_title": "팁 보내기",
+  "tip_text": "스타 수를 선택하세요. 이어서 Telegram 결제 창이 열립니다.",
+  "tip_note": "팁은 선물입니다. 게임 안에서 아무것도 열거나 바꾸지 않습니다. 결제에 문제가 있나요? Alibi 채팅에서 /paysupport를 보내 주세요.",
+  "tip_amount": "{n} 스타",
+  "tip_thanks": "감사합니다! 팁이 도착했습니다.",
+  "tip_failed": "결제가 완료되지 않았습니다.",
+  "tip_pending": "결제를 처리하는 중입니다."
  }
 }

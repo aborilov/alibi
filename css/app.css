@@ -199,3 +199,28 @@ html[dir="rtl"] .chat-link { padding: 0 5px 0 14px; }
 .sheet-keep { margin: 2px 0 14px; font-size: 13.5px; color: var(--sub); display: flex; gap: 6px; }
 .sheet-keep::before { content: "✓"; color: var(--ok); font-weight: 800; }
 html.sheet-open, html.sheet-open body { overflow: hidden; }
+
+/* ---------- tips in Telegram Stars (only when webapp/tips.json is there and on) ---------- */
+.tip-card { padding: 16px; border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 10%, var(--card)) 0%, var(--card) 70%); }
+.tip-row { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.tip-star { width: 48px; height: 48px; border-radius: 14px; flex: none; display: grid; place-items: center;
+            color: #1a1206; background: var(--gold); box-shadow: 0 3px 12px color-mix(in srgb, var(--gold) 45%, transparent); }
+.tip-main { min-width: 0; }
+.tip-card-title { font-weight: 750; font-size: 17px; }
+.tip-card-text { font-size: 14px; color: var(--sub); margin-top: 2px; line-height: 1.4; }
+.tip-btn { height: 48px; }
+.tip-quiet { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 18px auto 0;
+             padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--sub); }
+.tip-quiet svg { color: var(--gold); }
+.tip-quiet:active { transform: scale(.98); }
+.tip-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 14px; }
+.tip-amount { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+              height: 84px; border-radius: 16px; font-size: 22px; font-weight: 800; color: var(--text);
+              background: color-mix(in srgb, var(--gold) 13%, transparent);
+              border: 1.5px solid color-mix(in srgb, var(--gold) 45%, transparent); transition: transform .12s ease; }
+.tip-amount svg { color: var(--gold); }
+.tip-amount small { font-size: 12.5px; font-weight: 600; color: var(--sub); }
+.tip-amount:active { transform: scale(.97); }
+.tip-amount[aria-busy="true"] { opacity: .55; }
+.tip-note { margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--sub); }

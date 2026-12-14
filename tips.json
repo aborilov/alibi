@@ -1,0 +1,96 @@
+{
+ "enabled": true,
+ "amounts": [
+  50,
+  150,
+  500
+ ],
+ "links": {
+  "en": {
+   "50": "https://t.me/$6Bsfijk_AEkxGQAAt5nxOmtdsoI",
+   "150": "https://t.me/$6UH_Mjk_AEkyGQAAdt21XdejBEA",
+   "500": "https://t.me/$B-GKsDk_AEkzGQAAsiElgbHHGWQ"
+  },
+  "ru": {
+   "50": "https://t.me/$wHUBrzk_AEk0GQAA0ZxdXZTiK2w",
+   "150": "https://t.me/$PP8xUjk_AEk1GQAASUFzji_J4WA",
+   "500": "https://t.me/$8cdLZzk_AEk2GQAAn2IAfQq3XiI"
+  },
+  "uk": {
+   "50": "https://t.me/$KEk2Czk_AEk3GQAAgQXi5ULXyvQ",
+   "150": "https://t.me/$UQr-ojk_AEk4GQAAZ3LJFYIhuAY",
+   "500": "https://t.me/$1AJ8zTk_AEk5GQAASk-SzOHNSaE"
+  },
+  "id": {
+   "50": "https://t.me/$xLdr7Tk_AEk6GQAAY8GEkXv4DQU",
+   "150": "https://t.me/$h7IhGzk_AEk7GQAA4jCfyYoFZTY",
+   "500": "https://t.me/$IOP0Dzk_AEk8GQAA0K1PTdUwnNk"
+  },
+  "es": {
+   "50": "https://t.me/$KqZf4zk_AEk9GQAAgKNYIxXLUJQ",
+   "150": "https://t.me/$3-xUFDk_AEk-GQAAI6ZeJ55MAEI",
+   "500": "https://t.me/$Z8YOjTk_AEk_GQAA7fwjcjHMmn0"
+  },
+  "pt": {
+   "50": "https://t.me/$DQKStDk_AElAGQAA6HE8oi-s10w",
+   "150": "https://t.me/$JQ8tpDk_AElBGQAADjM7HmPVM5c",
+   "500": "https://t.me/$Fa7cXTk_AElCGQAAiR12FZQLAKU"
+  },
+  "de": {
+   "50": "https://t.me/$7Nl40Tk_AElDGQAANmu3o18_N6U",
+   "150": "https://t.me/$yE4sKjk_AElEGQAAF0pzCss_L3E",
+   "500": "https://t.me/$Ydkplzk_AElFGQAATZmvqaWN5Fg"
+  },
+  "fr": {
+   "50": "https://t.me/$0D8iQTk_AElGGQAAnxbFpNF0YF8",
+   "150": "https://t.me/$izmGaTk_AElHGQAAsjP-Ct2Lcog",
+   "500": "https://t.me/$L_-FLzk_AElIGQAAJVPSqv_N8Ts"
+  },
+  "it": {
+   "50": "https://t.me/$SKzuazk_AElJGQAA-oce-tqVVPU",
+   "150": "https://t.me/$uhJ8dzk_AElKGQAAURcTfMuiRnc",
+   "500": "https://t.me/$9kC8bjk_AElLGQAAuezQuQMhUgE"
+  },
+  "tr": {
+   "50": "https://t.me/$-XZdNzk_AElMGQAA_UI4KOpSJ-I",
+   "150": "https://t.me/$vLZErTk_AElNGQAA2Ich4kBE4vo",
+   "500": "https://t.me/$UWeaiTk_AElOGQAAbsCxlWNxgHU"
+  },
+  "pl": {
+   "50": "https://t.me/$zLiIBDk_AElPGQAAawZryxUl-_A",
+   "150": "https://t.me/$x4vWEzk_AElQGQAAUeqg5zSgwbc",
+   "500": "https://t.me/$wXmkYjk_AElRGQAABAuoPSERWZw"
+  },
+  "nl": {
+   "50": "https://t.me/$CwCHTjk_AElSGQAAUy-quC2-byM",
+   "150": "https://t.me/$0WrqmDk_AElTGQAAVfG8neJ0gPs",
+   "500": "https://t.me/$FtDI2zk_AElUGQAAZmrlUsUKD3k"
+  },
+  "ar": {
+   "50": "https://t.me/$9CWGHDk_AElVGQAA2Rq2FI7Vmjs",
+   "150": "https://t.me/$J6FFnzk_AElWGQAAvBWcB43rXYM",
+   "500": "https://t.me/$hsCMmDk_AElXGQAAJtrGbpkpRis"
+  },
+  "hi": {
+   "50": "https://t.me/$AH4SOzk_AElYGQAAZz5r4r_8Fz0",
+   "150": "https://t.me/$eOkYOzk_AElZGQAAVMLdEvRZqCc",
+   "500": "https://t.me/$MYXLXTk_AElaGQAACsdehYbF4_A"
+  },
+  "zh": {
+   "50": "https://t.me/$YjZKADk_AElbGQAAZ_9T3wUSnI8",
+   "150": "https://t.me/$YF7SbTk_AElcGQAAP2FNPmuZQ9Y",
+   "500": "https://t.me/$4mS5pDk_AEldGQAAiox8t2L-XEA"
+  },
+  "ja": {
+   "50": "https://t.me/$uQTghzk_AEleGQAAofhUC39fKAQ",
+   "150": "https://t.me/$QOQD-Dk_AElfGQAA6LCdwSPbIig",
+   "500": "https://t.me/$c7aGjTk_AElgGQAAGwdKpueOmz0"
+  },
+  "ko": {
+   "50": "https://t.me/$5iJQ-Dk_AElhGQAALkLoDa6xrsw",
+   "150": "https://t.me/$XwB5BTk_AEliGQAANYpu-NAa668",
+   "500": "https://t.me/$7tDKuDk_AEljGQAAh5bwSdZp2F4"
+  }
+ },
+ "made": "2026-12-14T11:52:18Z"
+}
