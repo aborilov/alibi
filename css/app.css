@@ -230,3 +230,7 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .tip-amount:active { transform: scale(.97); }
 .tip-amount[aria-busy="true"] { opacity: .55; }
 .tip-note { margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--sub); }
+
+/* more than one case: a gap between case cards and between progress rows (cards after the first are copies) */
+.case + .case { margin-top: 16px; }
+.card.progress + .card.progress { margin-top: 12px; }

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "c01",
+  "n": "01",
+  "bot": "alibi_lowtide_anna_bot",
+  "cast": [
+   {
+    "key": "anna",
+    "bot": "alibi_lowtide_anna_bot"
+   },
+   {
+    "key": "max",
+    "bot": "alibi_lowtide_max_bot"
+   },
+   {
+    "key": "greg",
+    "bot": "alibi_lowtide_greg_bot"
+   }
+  ],
+  "endings": {
+   "full": "A",
+   "half": "B",
+   "lost": "C"
+  },
+  "img": "img/lowtide.jpg"
+ },
+ {
+  "id": "c02",
+  "n": "02",
+  "bot": "alibi_firsttracks_nina_bot",
+  "cast": [
+   {
+    "key": "nina",
+    "bot": "alibi_firsttracks_nina_bot"
+   },
+   {
+    "key": "daniel",
+    "bot": "alibi_firsttracks_daniel_bot"
+   },
+   {
+    "key": "jonas",
+    "bot": "alibi_firsttracks_jonas_bot"
+   }
+  ],
+  "endings": {
+   "full": "A",
+   "half": "B",
+   "lost": "C"
+  },
+  "img": "img/firsttracks.jpg"
+ }
+]

@@ -1,20 +1,36 @@
 /* Alibi menu app: static, no backend. See ../README.md (hub/README.md).
    Storage: Telegram CloudStorage (Bot API 6.9+), mirrored in localStorage, then memory.
-   Keys: lang, c01_started, c01_finished, c01_ending, c01_endings (comma list of labels).
-   "Play again" (c01): a sheet that explains how to clear the chats; then Anna's link with
+   Keys: lang, and per case cNN_started, cNN_finished, cNN_ending, cNN_endings (comma list of labels).
+   Cases: cases.json (display order); if it cannot be read, the built-in c01 entry below, so Low Tide
+   never depends on that file. The c01 card is the markup in index.html; each further case gets a copy
+   of it, its element ids ending in -cNN and its data-t keys caseNN_*.
+   "Play again": a sheet that explains how to clear the chats; then Anna's link with
    ?start=R_<code> (R = replay; L_<code> is a first start). Nothing deletes messages.
    Tips in Telegram Stars: tips.json (made by hub_bot.py --make-tip-links) holds one invoice link per
    language and amount. No file, a bad file, tips off, or no WebApp.openInvoice: no tip button anywhere. */
 (function () {
   "use strict";
 
-  var ANNA = "alibi_lowtide_anna_bot";
-  // the people of Low Tide, in the order the player meets them (named only once the case is finished)
-  var CAST = ["alibi_lowtide_anna_bot", "alibi_lowtide_max_bot", "alibi_lowtide_greg_bot"];
-  // ending ids that may arrive as start_param, and the neutral label the player sees
-  var ENDINGS = { full: "A", half: "B", lost: "C" };
-  var ENDING_TOTAL = 3;
-  var KEYS = ["lang", "c01_started", "c01_finished", "c01_ending", "c01_endings"];
+  // Low Tide, built in: the client's bot, the people in the order the player meets them (named only once
+  // the case is finished), ending ids that may arrive as start_param and the neutral label the player sees
+  var C01 = { id: "c01", n: "01", bot: "alibi_lowtide_anna_bot",
+    cast: [{ key: "anna", bot: "alibi_lowtide_anna_bot" }, { key: "max", bot: "alibi_lowtide_max_bot" },
+           { key: "greg", bot: "alibi_lowtide_greg_bot" }],
+    endings: { full: "A", half: "B", lost: "C" }, img: "img/lowtide.jpg" };
+  var CASES = [C01];
+  function readCases(j) {
+    if (!Array.isArray(j)) return [C01];
+    var ok = j.filter(function (c) {
+      return c && /^c\d\d$/.test(c.id) && typeof c.bot === "string" && Array.isArray(c.cast) && c.endings && typeof c.img === "string";
+    });
+    if (!ok.some(function (c) { return c.id === "c01"; })) ok.unshift(C01);
+    return ok;
+  }
+  function caseKeys(c) { return [c.id + "_started", c.id + "_finished", c.id + "_ending", c.id + "_endings"]; }
+  function allKeys() { var k = ["lang"]; CASES.forEach(function (c) { k = k.concat(caseKeys(c)); }); return k; }
+  function sfx(c) { return c.id === "c01" ? "" : "-" + c.id; }
+  function el(c, id) { return document.getElementById(id + sfx(c)); }
+  function caseById(id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i]; return null; }
 
   var wa = (window.Telegram && window.Telegram.WebApp) || null;
   function ver(v) {
@@ -89,10 +105,10 @@
     var base = (code || "").split("-")[0];
     return STR[base] ? base : "en";
   }
-  function startLink(code, replay) {
+  function startLink(cs, code, replay) {
     // ?start= allows A-Z a-z 0-9 _ - up to 64 characters. L_ = first start, R_ = replay.
     var c = normCode(code) || "en";
-    return "https://t.me/" + ANNA + "?start=" + (replay ? "R_" : "L_") + c;
+    return "https://t.me/" + cs.bot + "?start=" + (replay ? "R_" : "L_") + c;
   }
 
   // ---------------- haptics, toast ----------------
@@ -142,34 +158,34 @@
     document.title = t("app_name");
     var base = lang.split("-")[0];
     document.getElementById("lang-pill-name").textContent = STR[base] ? STR[base].name : lang;
-    renderProgress();
+    CASES.forEach(renderProgress);
     renderLangList();
   }
 
-  function renderProgress() {
-    var started = S.c01_started, finished = S.c01_finished, ending = S.c01_ending;
-    var dot = document.getElementById("prog-dot");
-    var text = document.getElementById("prog-text");
-    var chip = document.getElementById("prog-ending");
+  function renderProgress(c) {
+    var started = S[c.id + "_started"], finished = S[c.id + "_finished"], ending = S[c.id + "_ending"];
+    var dot = el(c, "prog-dot");
+    var text = el(c, "prog-text");
+    var chip = el(c, "prog-ending");
     dot.className = "dot" + (finished ? " finished" : started ? " started" : "");
     text.textContent = finished ? t("st_finished", { date: fmtDate(finished) })
                      : started ? t("st_started", { date: fmtDate(started) }) : t("st_new");
     if (finished && ending) { chip.textContent = t("ending", { label: ending }); chip.hidden = false; }
     else chip.hidden = true;
-    var found = (S.c01_endings || "").split(",").filter(function (x) { return x; });
-    document.getElementById("endings-text").textContent = t("endings", { n: found.length, total: ENDING_TOTAL });
-    var dots = document.getElementById("end-dots");
+    var found = (S[c.id + "_endings"] || "").split(",").filter(function (x) { return x; });
+    var labels = Object.keys(c.endings).map(function (k) { return c.endings[k]; });
+    el(c, "endings-text").textContent = t("endings", { n: found.length, total: labels.length });
+    var dots = el(c, "end-dots");
     dots.innerHTML = "";
-    var labels = Object.keys(ENDINGS).map(function (k) { return ENDINGS[k]; });
     labels.forEach(function (lab) {
       var i = document.createElement("i");
       if (found.indexOf(lab) >= 0) i.className = "on";
       dots.appendChild(i);
     });
-    document.getElementById("done-badge").hidden = !finished;
-    document.getElementById("play-label").textContent = started ? t("continue") : t("play");
-    document.getElementById("replay").hidden = !(started || finished);
-    if (sheetOpen) fillSheet();
+    el(c, "done-badge").hidden = !finished;
+    el(c, "play-label").textContent = started ? t("continue") : t("play");
+    el(c, "replay").hidden = !(started || finished);
+    if (sheetOpen && sheetCase === c) fillSheet();
     renderTips();
   }
 
@@ -192,7 +208,7 @@
     return u || "";
   }
   function renderTips() {
-    var on = !!TIPS && canPay(), finished = !!S.c01_finished;
+    var on = !!TIPS && canPay(), finished = CASES.some(function (c) { return !!S[c.id + "_finished"]; });
     // the clearer entry once the case is finished; otherwise a quiet one at the bottom
     document.getElementById("tip-done").hidden = !(on && finished);
     document.getElementById("tip-quiet").hidden = !(on && !finished);
@@ -244,17 +260,18 @@
   }
 
   // ---------------- "Play again" sheet ----------------
-  var sheetOpen = false;
+  var sheetOpen = false, sheetCase = C01;
   function fillSheet() {
-    var finished = !!S.c01_finished;
+    var c = sheetCase, finished = !!S[c.id + "_finished"];
     // a player who only started may not have met everyone yet: no names, no links
     document.getElementById("rp-step1").textContent = finished ? t("rp_step1_done") : t("rp_step1");
     var box = document.getElementById("rp-chats");
     box.innerHTML = "";
     box.hidden = !finished;
     if (!finished) return;
-    var names = t("rp_names").split(",");
-    CAST.forEach(function (bot, i) {
+    var names = t(c.id === "c01" ? "rp_names" : "case" + c.n + "_names").split(",");
+    c.cast.forEach(function (who, i) {
+      var bot = who.bot;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chat-link";
@@ -269,7 +286,8 @@
       box.appendChild(b);
     });
   }
-  function showSheet(open) {
+  function showSheet(open, c) {
+    if (c) sheetCase = c;
     sheetOpen = open;
     var el = document.getElementById("sheet");
     if (open) fillSheet();
@@ -281,14 +299,15 @@
   }
   function replayGo() {
     haptic("medium");
-    var url = startLink(lang, true);
+    var c = sheetCase, id = c.id;
+    var url = startLink(c, lang, true);
     // a new run: started again; the ending of the last run is cleared, endings found stay
-    S.c01_started = new Date().toISOString();
-    Store.set("c01_started", S.c01_started);
-    S.c01_finished = ""; S.c01_ending = "";
-    Store.del("c01_finished"); Store.del("c01_ending");
+    S[id + "_started"] = new Date().toISOString();
+    Store.set(id + "_started", S[id + "_started"]);
+    S[id + "_finished"] = ""; S[id + "_ending"] = "";
+    Store.del(id + "_finished"); Store.del(id + "_ending");
     showSheet(false);
-    renderProgress();
+    renderProgress(c);
     window.__alibi.lastLink = url;
     openLink(url);
     toast(t("toast_play"));
@@ -363,14 +382,14 @@
     window.scrollTo(0, 0);
   }
 
-  function play() {
+  function play(c) {
     haptic("medium");
-    var url = startLink(lang);
-    var first = !S.c01_started;
+    var url = startLink(c, lang);
+    var first = !S[c.id + "_started"];
     if (first) {
-      S.c01_started = new Date().toISOString();
-      Store.set("c01_started", S.c01_started);
-      renderProgress();
+      S[c.id + "_started"] = new Date().toISOString();
+      Store.set(c.id + "_started", S[c.id + "_started"]);
+      renderProgress(c);
     }
     window.__alibi.lastLink = url;
     openLink(url);
@@ -384,7 +403,7 @@
     }
   }
 
-  // An ending link opens the app with start_param, e.g. c01_full / c01_half / c01_lost
+  // An ending link opens the app with start_param, e.g. c01_full / c02_half / c01_lost; only that case is marked
   function readStartParam() {
     var p = "";
     try { p = (wa && wa.initDataUnsafe && wa.initDataUnsafe.start_param) || ""; } catch (e) {}
@@ -392,16 +411,34 @@
       var m = /[?&#]tgWebAppStartParam=([^&#]*)/.exec(window.location.search + "&" + window.location.hash);
       if (m) { try { p = decodeURIComponent(m[1]); } catch (e) { p = m[1]; } }
     }
-    var mm = /^c01_(full|half|lost)$/.exec(p || "");
-    if (!mm) return;
-    var label = ENDINGS[mm[1]];
+    var sm = /^(c\d\d)(?:-([A-Za-z0-9]{1,32}))?$/.exec(p || "");
+    if (sm) { storyFirst(sm[1], sm[2]); return; }
+    var mm = /^(c\d\d)_(full|half|lost)$/.exec(p || "");
+    var c = mm && caseById(mm[1]);
+    if (!c || !c.endings[mm[2]]) return;
+    var id = c.id, label = c.endings[mm[2]];
     var now = new Date().toISOString();
-    if (!S.c01_started) { S.c01_started = now; Store.set("c01_started", now); }
-    if (!S.c01_finished || S.c01_ending !== label) { S.c01_finished = now; Store.set("c01_finished", now); }
-    S.c01_ending = label; Store.set("c01_ending", label);
-    var found = (S.c01_endings || "").split(",").filter(function (x) { return x; });
-    if (found.indexOf(label) < 0) { found.push(label); S.c01_endings = found.join(","); Store.set("c01_endings", S.c01_endings); }
+    if (!S[id + "_started"]) { S[id + "_started"] = now; Store.set(id + "_started", now); }
+    if (!S[id + "_finished"] || S[id + "_ending"] !== label) { S[id + "_finished"] = now; Store.set(id + "_finished", now); }
+    S[id + "_ending"] = label; Store.set(id + "_ending", label);
+    var found = (S[id + "_endings"] || "").split(",").filter(function (x) { return x; });
+    if (found.indexOf(label) < 0) { found.push(label); S[id + "_endings"] = found.join(","); Store.set(id + "_endings", S[id + "_endings"]); }
     window.__alibi.ending = label;
+    window.__alibi.endingCase = id;
+  }
+
+  // A story link (startapp=c02, or c02-<tag> to name the source): that case's card and progress row go first.
+  // The nodes are moved, not rebuilt; nothing is stored; an unknown case or a missing card leaves the plain menu.
+  function storyFirst(id, src) {
+    var c = caseById(id), card = c && document.getElementById("case-" + c.n);
+    var first = document.querySelector("#screen-home article.case");
+    if (!card || !first) return;
+    window.__alibi.story = c.id;
+    if (src) window.__alibi.src = src;
+    if (card !== first) first.parentNode.insertBefore(card, first);
+    var dot = el(c, "prog-dot"), prog = dot && dot.closest(".card.progress"), p1 = document.querySelector(".card.progress");
+    if (prog && prog !== p1) p1.parentNode.insertBefore(prog, p1);
+    window.scrollTo(0, 0);
   }
 
   function themeSync() {
@@ -413,7 +450,38 @@
     }
   }
 
-  function boot(strings) {
+  // one card and one progress row per case after c01: copies of c01's, ids ending in -cNN, caseNN_* keys
+  function stampCases() {
+    var card = document.getElementById("case-01"), prog = document.querySelector(".card.progress");
+    var afterCard = card, afterProg = prog;
+    CASES.forEach(function (c) {
+      if (c.id === "c01") return;
+      [[card, "afterCard"], [prog, "afterProg"]].forEach(function (pair) {
+        var node = pair[0].cloneNode(true);
+        if (pair[0] === card) node.id = "case-" + c.n;
+        var all = [node].concat(Array.prototype.slice.call(node.querySelectorAll("*")));
+        all.forEach(function (n) {
+          if (n !== node && n.id) n.id = n.id + "-" + c.id;
+          var k = n.getAttribute && n.getAttribute("data-t");
+          if (k && k.indexOf("case01_") === 0) n.setAttribute("data-t", "case" + c.n + "_" + k.slice(7));
+          if (n.tagName === "IMG" && /lowtide\.jpg$/.test(n.getAttribute("src") || "")) n.setAttribute("src", c.img);
+        });
+        node.setAttribute("data-case", c.id);
+        if (pair[1] === "afterCard") { afterCard.parentNode.insertBefore(node, afterCard.nextSibling); afterCard = node; }
+        else { afterProg.parentNode.insertBefore(node, afterProg.nextSibling); afterProg = node; }
+      });
+    });
+    CASES.forEach(function (c) {
+      el(c, "play").addEventListener("click", function () { play(c); });
+      el(c, "replay").addEventListener("click", function () { haptic("light"); showSheet(true, c); });
+    });
+  }
+
+  function boot(both) {
+    var strings = both[0];
+    CASES = readCases(both[1]);
+    window.__alibi.cases = CASES.map(function (c) { return c.id; });
+    stampCases();
     STR = strings;
     ORDER = strings._order || Object.keys(strings).filter(function (k) { return k[0] !== "_"; });
     try { tgCode = normCode(wa && wa.initDataUnsafe && wa.initDataUnsafe.user && wa.initDataUnsafe.user.language_code); } catch (e) { tgCode = ""; }
@@ -424,7 +492,7 @@
       if (wa.BackButton && ver("6.1")) { try { wa.BackButton.onClick(onBack); } catch (e) {} }
       if (ver("7.7")) { try { wa.disableVerticalSwipes(); } catch (e) {} }
     }
-    Promise.all([Store.load(KEYS), tipsP]).then(function (both) {
+    Promise.all([Store.load(allKeys()), tipsP]).then(function (both) {
       var v = both[0];
       TIPS = both[1];
       S = v;
@@ -435,15 +503,13 @@
       readStartParam();
       applyLang();
       window.__alibi.lang = lang;
-      window.__alibi.link = function () { return startLink(lang); };
+      window.__alibi.link = function (id) { return startLink(caseById(id || "c01") || C01, lang); };
       document.getElementById("app").classList.remove("loading");
       window.__alibi.tips = !!TIPS && canPay();
       window.__alibi.ready = true;
     });
-    document.getElementById("play").addEventListener("click", play);
     document.getElementById("lang-pill").addEventListener("click", function () { haptic("light"); go("lang"); });
     document.getElementById("back-fallback").addEventListener("click", onBack);
-    document.getElementById("replay").addEventListener("click", function () { haptic("light"); showSheet(true); });
     document.getElementById("rp-go").addEventListener("click", replayGo);
     document.getElementById("rp-close").addEventListener("click", function () { haptic("light"); showSheet(false); });
     document.getElementById("sheet-backdrop").addEventListener("click", function () { showSheet(false); });
@@ -466,8 +532,16 @@
       .then(function (txt) { var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {} clearTimeout(t0); resolve(readTips(j)); })
       .catch(function () { clearTimeout(t0); resolve(null); });
   });
-  fetch("strings.json", { cache: "no-cache" })
-    .then(function (r) { return r.json(); })
+  // cases.json is optional too: any failure means the built-in Low Tide entry alone
+  var casesP = new Promise(function (resolve) {
+    var t0 = setTimeout(function () { resolve(null); }, 3000);
+    fetch("cases.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (txt) { var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {} clearTimeout(t0); resolve(j); })
+      .catch(function () { clearTimeout(t0); resolve(null); });
+  });
+  var stringsP = fetch("strings.json", { cache: "no-cache" }).then(function (r) { return r.json(); });
+  Promise.all([stringsP, casesP])
     .then(boot)
     .catch(function () {
       document.getElementById("app").classList.remove("loading");
