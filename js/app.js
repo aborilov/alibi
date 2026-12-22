@@ -158,8 +158,16 @@
     document.title = t("app_name");
     var base = lang.split("-")[0];
     document.getElementById("lang-pill-name").textContent = STR[base] ? STR[base].name : lang;
+    CASES.forEach(renderMinutes);
     CASES.forEach(renderProgress);
     renderLangList();
+  }
+
+  // how long a game takes (cases.json: "minutes": [from, to]); without the field the chip stays hidden
+  function renderMinutes(c) {
+    var m = c.minutes, ok = Array.isArray(m) && m.length === 2 && m[0] > 0 && m[1] >= m[0];
+    el(c, "mins").textContent = ok ? t("chip_minutes", { from: m[0], to: m[1] }) : "";
+    el(c, "mins-chip").hidden = !ok;
   }
 
   function renderProgress(c) {
@@ -403,7 +411,7 @@
     }
   }
 
-  // An ending link opens the app with start_param, e.g. c01_full / c02_half / c01_lost; only that case is marked
+  // An ending link opens the app with start_param, e.g. c01_full / c02_half / c03_lost_adam; only that case is marked
   function readStartParam() {
     var p = "";
     try { p = (wa && wa.initDataUnsafe && wa.initDataUnsafe.start_param) || ""; } catch (e) {}
@@ -413,9 +421,9 @@
     }
     var sm = /^(c\d\d)(?:-([A-Za-z0-9]{1,32}))?$/.exec(p || "");
     if (sm) { storyFirst(sm[1], sm[2]); return; }
-    var mm = /^(c\d\d)_(full|half|lost)$/.exec(p || "");
+    var mm = /^(c\d\d)_([a-z]+(?:_[a-z]+)?)$/.exec(p || "");
     var c = mm && caseById(mm[1]);
-    if (!c || !c.endings[mm[2]]) return;
+    if (!c || !Object.prototype.hasOwnProperty.call(c.endings, mm[2])) return;
     var id = c.id, label = c.endings[mm[2]];
     var now = new Date().toISOString();
     if (!S[id + "_started"]) { S[id + "_started"] = now; Store.set(id + "_started", now); }

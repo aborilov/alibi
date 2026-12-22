@@ -22,7 +22,11 @@
    "half": "B",
    "lost": "C"
   },
-  "img": "img/lowtide.jpg"
+  "img": "img/lowtide.jpg",
+  "minutes": [
+   45,
+   80
+  ]
  },
  {
   "id": "c02",
@@ -47,6 +51,40 @@
    "half": "B",
    "lost": "C"
   },
-  "img": "img/firsttracks.jpg"
+  "img": "img/firsttracks.jpg",
+  "minutes": [
+   60,
+   120
+  ]
+ },
+ {
+  "id": "c03",
+  "n": "03",
+  "bot": "alibi_lastferry_marta_bot",
+  "cast": [
+   {
+    "key": "marta",
+    "bot": "alibi_lastferry_marta_bot"
+   },
+   {
+    "key": "adam",
+    "bot": "alibi_lastferry_adam_bot"
+   },
+   {
+    "key": "iris",
+    "bot": "alibi_lastferry_iris_bot"
+   }
+  ],
+  "endings": {
+   "full": "A",
+   "lost_adam": "B",
+   "lost_iris": "C",
+   "lost_nobody": "D"
+  },
+  "img": "img/lastferry.jpg",
+  "minutes": [
+   15,
+   50
+  ]
  }
 ]
