@@ -107,8 +107,10 @@
   }
   function startLink(cs, code, replay) {
     // ?start= allows A-Z a-z 0-9 _ - up to 64 characters. L_ = first start, R_ = replay.
-    var c = normCode(code) || "en";
-    return "https://t.me/" + cs.bot + "?start=" + (replay ? "R_" : "L_") + c;
+    // A tagged story link (c02-<tag>) that opened the app: the tag follows the code after "__" (hub/sources.py).
+    // First starts only: on Play again the player's source is long known.
+    var c = normCode(code) || "en", src = window.__alibi.src;
+    return "https://t.me/" + cs.bot + "?start=" + (replay ? "R_" : "L_") + c + (src && !replay ? "__" + src : "");
   }
 
   // ---------------- haptics, toast ----------------
@@ -419,7 +421,7 @@
       var m = /[?&#]tgWebAppStartParam=([^&#]*)/.exec(window.location.search + "&" + window.location.hash);
       if (m) { try { p = decodeURIComponent(m[1]); } catch (e) { p = m[1]; } }
     }
-    var sm = /^(c\d\d)(?:-([A-Za-z0-9]{1,32}))?$/.exec(p || "");
+    var sm = /^(c\d\d)(?:-([A-Za-z0-9][A-Za-z0-9_-]{0,31}))?$/.exec(p || "");
     if (sm) { storyFirst(sm[1], sm[2]); return; }
     var mm = /^(c\d\d)_([a-z]+(?:_[a-z]+)?)$/.exec(p || "");
     var c = mm && caseById(mm[1]);
