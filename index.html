@@ -54,9 +54,10 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></svg>
           <span id="play-label" data-t="play"></span>
         </button>
+        <!-- one button, two states (app.js renderProgress): "Stop the game" while a game runs, then "Play again" -->
         <button id="replay" class="btn-secondary" type="button" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
-          <span data-t="replay"></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="replay-icon" fill="currentColor" d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+          <span id="replay-label" data-t="replay"></span>
         </button>
       </div>
     </article>
@@ -158,6 +159,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="js/app.js?v=20270101b"></script>
+<script src="js/app.js?v=20270101c"></script>
 </body>
 </html>
