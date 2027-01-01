@@ -4,8 +4,8 @@
    Cases: cases.json (display order); if it cannot be read, the built-in c01 entry below, so Low Tide
    never depends on that file. The c01 card is the markup in index.html; each further case gets a copy
    of it, its element ids ending in -cNN and its data-t keys caseNN_*.
-   "Play again": a sheet that explains how to clear the chats; then Anna's link with
-   ?start=R_<code> (R = replay; L_<code> is a first start). Nothing deletes messages.
+   "Play again": a short sheet, then the client's link with ?start=R_<code> (R = replay; L_<code> is a
+   first start). On R_ the characters' bots delete the old messages themselves (director/clean.py).
    Tips in Telegram Stars: tips.json (made by hub_bot.py --make-tip-links) holds one invoice link per
    language and amount. No file, a bad file, tips off, or no WebApp.openInvoice: no tip button anywhere. */
 (function () {
@@ -195,7 +195,6 @@
     el(c, "done-badge").hidden = !finished;
     el(c, "play-label").textContent = started ? t("continue") : t("play");
     el(c, "replay").hidden = !(started || finished);
-    if (sheetOpen && sheetCase === c) fillSheet();
     renderTips();
   }
 
@@ -271,36 +270,10 @@
 
   // ---------------- "Play again" sheet ----------------
   var sheetOpen = false, sheetCase = C01;
-  function fillSheet() {
-    var c = sheetCase, finished = !!S[c.id + "_finished"];
-    // a player who only started may not have met everyone yet: no names, no links
-    document.getElementById("rp-step1").textContent = finished ? t("rp_step1_done") : t("rp_step1");
-    var box = document.getElementById("rp-chats");
-    box.innerHTML = "";
-    box.hidden = !finished;
-    if (!finished) return;
-    var names = t(c.id === "c01" ? "rp_names" : "case" + c.n + "_names").split(",");
-    c.cast.forEach(function (who, i) {
-      var bot = who.bot;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chat-link";
-      var av = document.createElement("i");
-      var nm = (names[i] || "").trim();
-      av.textContent = nm.charAt(0);
-      var label = document.createElement("bdi");
-      label.textContent = nm;
-      b.appendChild(av);
-      b.appendChild(label);
-      b.addEventListener("click", function () { haptic("light"); openLink("https://t.me/" + bot); });
-      box.appendChild(b);
-    });
-  }
   function showSheet(open, c) {
     if (c) sheetCase = c;
     sheetOpen = open;
     var el = document.getElementById("sheet");
-    if (open) fillSheet();
     el.hidden = !open;
     el.setAttribute("aria-hidden", open ? "false" : "true");
     document.documentElement.classList.toggle("sheet-open", open || tipOpen);
