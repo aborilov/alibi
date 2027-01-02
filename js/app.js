@@ -1,15 +1,16 @@
 /* Alibi menu app: static, no backend. See ../README.md (hub/README.md).
    Storage: Telegram CloudStorage (Bot API 6.9+), mirrored in localStorage, then memory.
-   Keys: lang, and per case cNN_started, cNN_stopped, cNN_finished, cNN_ending, cNN_endings (comma list of labels).
+   Keys: lang, and per case cNN_started, cNN_finished, cNN_ending, cNN_endings (comma list of labels).
    Cases: cases.json (display order); if it cannot be read, the built-in c01 entry below, so Low Tide
    never depends on that file. The c01 card is the markup in index.html; each further case gets a copy
    of it, its element ids ending in -cNN and its data-t keys caseNN_*.
    "Play again": a short sheet, then the client's link with ?start=R_<code> (R = replay; L_<code> is a
    first start). On R_ the characters' bots delete the old messages themselves (director/clean.py).
-   "Stop the game": the same button while the app believes a game runs. The link carries ?start=X_<code>; the player's
-   Start in the chat is the one guard, and it ends the game (director/stop.py). Then the button is "Play again".
-   The app cannot know whether Start was pressed, so on a stopped case the main button opens the chat with the same X_ code:
-   it ends a game that still runs and does nothing to one that is over. It never starts a game under the old messages.
+   Buttons: a case never started here has "Play" alone. Once it was started or finished, the main button is "Open the chat", the
+   plain chat link with no start parameter, and under it "Stop the game" and "Play again" are both there, always. Why: a game also
+   begins and ends outside the app (the chat menu message, Start pressed or not), and the app never hears of it, so it must not guess.
+   "Stop the game": ?start=X_<code>; the player's Start in the chat is the one guard, and it ends the game (director/stop.py).
+   An old cNN_stopped value may still be in a player's storage: it is neither read nor written any more.
    Tips in Telegram Stars: tips.json (made by hub_bot.py --make-tip-links) holds one invoice link per
    language and amount. No file, a bad file, tips off, or no WebApp.openInvoice: no tip button anywhere. */
 (function () {
@@ -30,7 +31,7 @@
     if (!ok.some(function (c) { return c.id === "c01"; })) ok.unshift(C01);
     return ok;
   }
-  function caseKeys(c) { return [c.id + "_started", c.id + "_stopped", c.id + "_finished", c.id + "_ending", c.id + "_endings"]; }
+  function caseKeys(c) { return [c.id + "_started", c.id + "_finished", c.id + "_ending", c.id + "_endings"]; }
   function allKeys() { var k = ["lang"]; CASES.forEach(function (c) { k = k.concat(caseKeys(c)); }); return k; }
   function sfx(c) { return c.id === "c01" ? "" : "-" + c.id; }
   function el(c, id) { return document.getElementById(id + sfx(c)); }
@@ -109,6 +110,7 @@
     var base = (code || "").split("-")[0];
     return STR[base] ? base : "en";
   }
+  function chatLink(cs) { return "https://t.me/" + cs.bot; }  // opens the chat and nothing else
   function stopLink(cs, code) { return "https://t.me/" + cs.bot + "?start=X_" + (normCode(code) || "en"); }
   function startLink(cs, code, replay) {
     // ?start= allows A-Z a-z 0-9 _ - up to 64 characters. L_ = first start, R_ = replay.
@@ -177,18 +179,16 @@
     el(c, "mins-chip").hidden = !ok;
   }
 
-  function isStopped(c) { return !!S[c.id + "_stopped"] && !S[c.id + "_finished"]; }
-  function isRunning(c) { return !!S[c.id + "_started"] && !S[c.id + "_stopped"] && !S[c.id + "_finished"]; }  // as far as the app knows
-  var ICON = { stop: "M6 6h12v12H6V6Z", again: "M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z" };
+  // started or finished, as far as the app knows; whether a game runs right now it cannot know
+  function isKnown(c) { return !!(S[c.id + "_started"] || S[c.id + "_finished"]); }
   function renderProgress(c) {
     var started = S[c.id + "_started"], finished = S[c.id + "_finished"], ending = S[c.id + "_ending"];
-    var stopped = isStopped(c), running = isRunning(c);
+    var known = isKnown(c);
     var dot = el(c, "prog-dot");
     var text = el(c, "prog-text");
     var chip = el(c, "prog-ending");
-    dot.className = "dot" + (finished ? " finished" : started && !stopped ? " started" : "");
+    dot.className = "dot" + (finished ? " finished" : started ? " started" : "");
     text.textContent = finished ? t("st_finished", { date: fmtDate(finished) })
-                     : stopped ? t("st_stopped", { date: fmtDate(S[c.id + "_stopped"]) })
                      : started ? t("st_started", { date: fmtDate(started) }) : t("st_new");
     if (finished && ending) { chip.textContent = t("ending", { label: ending }); chip.hidden = false; }
     else chip.hidden = true;
@@ -203,10 +203,9 @@
       dots.appendChild(i);
     });
     el(c, "done-badge").hidden = !finished;
-    el(c, "play-label").textContent = stopped ? t("open_chat") : started ? t("continue") : t("play");
-    el(c, "replay").hidden = !(started || finished);
-    el(c, "replay-label").textContent = running ? t("stop") : t("replay");
-    el(c, "replay-icon").setAttribute("d", running ? ICON.stop : ICON.again);
+    el(c, "play-label").textContent = known ? t("open_chat") : t("play");
+    el(c, "stop").hidden = !known;
+    el(c, "replay").hidden = !known;
     renderTips();
   }
 
@@ -299,8 +298,8 @@
     // a new run: started again; the ending of the last run is cleared, endings found stay
     S[id + "_started"] = new Date().toISOString();
     Store.set(id + "_started", S[id + "_started"]);
-    S[id + "_finished"] = ""; S[id + "_ending"] = ""; S[id + "_stopped"] = "";
-    Store.del(id + "_finished"); Store.del(id + "_ending"); Store.del(id + "_stopped");
+    S[id + "_finished"] = ""; S[id + "_ending"] = "";
+    Store.del(id + "_finished"); Store.del(id + "_ending");
     showSheet(false);
     renderProgress(c);
     window.__alibi.lastLink = url;
@@ -377,22 +376,17 @@
     window.scrollTo(0, 0);
   }
 
-  // "Stop the game": no sheet here, the press on Start in the chat is the guard
+  // "Stop the game": no sheet here, the press on Start in the chat is the guard; the card stays as it is (was Start pressed?)
   function stopGo(c) {
     haptic("medium");
     var url = stopLink(c, lang);
-    S[c.id + "_stopped"] = new Date().toISOString();
-    Store.set(c.id + "_stopped", S[c.id + "_stopped"]);
-    renderProgress(c);
     window.__alibi.lastLink = url;
     openLink(url);
     toast(t("toast_stop"));
   }
   function play(c) {
     haptic("medium");
-    if (isStopped(c)) { window.__alibi.lastLink = stopLink(c, lang); openLink(window.__alibi.lastLink); return; }
-    var url = startLink(c, lang);
-    var first = !S[c.id + "_started"];
+    var first = !isKnown(c), url = first ? startLink(c, lang) : chatLink(c);
     if (first) {
       S[c.id + "_started"] = new Date().toISOString();
       Store.set(c.id + "_started", S[c.id + "_started"]);
@@ -428,7 +422,6 @@
     if (!S[id + "_started"]) { S[id + "_started"] = now; Store.set(id + "_started", now); }
     if (!S[id + "_finished"] || S[id + "_ending"] !== label) { S[id + "_finished"] = now; Store.set(id + "_finished", now); }
     S[id + "_ending"] = label; Store.set(id + "_ending", label);
-    if (S[id + "_stopped"]) { S[id + "_stopped"] = ""; Store.del(id + "_stopped"); }
     var found = (S[id + "_endings"] || "").split(",").filter(function (x) { return x; });
     if (found.indexOf(label) < 0) { found.push(label); S[id + "_endings"] = found.join(","); Store.set(id + "_endings", S[id + "_endings"]); }
     window.__alibi.ending = label;
@@ -481,10 +474,8 @@
     });
     CASES.forEach(function (c) {
       el(c, "play").addEventListener("click", function () { play(c); });
-      el(c, "replay").addEventListener("click", function () {
-        if (isRunning(c)) { stopGo(c); return; }
-        haptic("light"); showSheet(true, c);
-      });
+      el(c, "stop").addEventListener("click", function () { stopGo(c); });
+      el(c, "replay").addEventListener("click", function () { haptic("light"); showSheet(true, c); });
     });
   }
 

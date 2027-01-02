@@ -54,10 +54,15 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></svg>
           <span id="play-label" data-t="play"></span>
         </button>
-        <!-- one button, two states (app.js renderProgress): "Stop the game" while a game runs, then "Play again" -->
+        <!-- both shown, always, once the case was started or finished (app.js renderProgress): the app cannot know whether a
+             game runs in the chat, so it does not choose one of the two for the player -->
+        <button id="stop" class="btn-secondary" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 6h12v12H6V6Z"/></svg>
+          <span data-t="stop"></span>
+        </button>
         <button id="replay" class="btn-secondary" type="button" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="replay-icon" fill="currentColor" d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
-          <span id="replay-label" data-t="replay"></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+          <span data-t="replay"></span>
         </button>
       </div>
     </article>
@@ -159,6 +164,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="js/app.js?v=20270101c"></script>
+<script src="js/app.js?v=20270102a"></script>
 </body>
 </html>
